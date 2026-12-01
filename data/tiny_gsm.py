@@ -2,7 +2,6 @@ import os, json
 import numpy as np
 import torch
 from tqdm.auto import tqdm
-from datasets import load_dataset, load_dataset_builder
 from transformers import AutoTokenizer
 from torch.utils.data import Dataset, random_split
 
@@ -19,6 +18,10 @@ def pretokenize_tinygsm(
     batch_size: int = 2048,
     streaming: bool = True,
     limit: int | None = None,
+    shuffle_seed: int | None = None,
+    shuffle_buffer: int = 10_000,
+    revision: str | None = None,
+    tokenizer_revision: str | None = None,
 ):
     """
     Tokenize TinyGSM into fixed-length sequences and save as memmaps.
@@ -34,9 +37,13 @@ def pretokenize_tinygsm(
       - True for prompt tokens
       - False for answer tokens + pad tokens
     """
+    from datasets import load_dataset, load_dataset_builder
+
+    if limit is not None and limit <= 0:
+        raise ValueError("limit must be positive")
     os.makedirs(out_dir, exist_ok=True)
 
-    tok = AutoTokenizer.from_pretrained(tokenizer_name, use_fast=True)
+    tok = AutoTokenizer.from_pretrained(tokenizer_name, revision=tokenizer_revision, use_fast=True)
     eos_id = tok.eos_token_id
     if eos_id is None:
         raise ValueError("Tokenizer has no eos_token_id")
@@ -46,16 +53,20 @@ def pretokenize_tinygsm(
 
     # Determine dataset size (so we can allocate memmaps)
     if not streaming:
-        ds = load_dataset("TinyGSM/TinyGSM", split="train", streaming=False)
+        ds = load_dataset("TinyGSM/TinyGSM", split="train", streaming=False, revision=revision)
         N = len(ds)
     else:
         try:
-            builder = load_dataset_builder("TinyGSM/TinyGSM")
+            builder = load_dataset_builder("TinyGSM/TinyGSM", revision=revision)
             N = builder.info.splits["train"].num_examples
         except Exception:
             N = _get_train_size_fallback()
 
-        ds = load_dataset("TinyGSM/TinyGSM", split="train", streaming=True)
+        ds = load_dataset("TinyGSM/TinyGSM", split="train", streaming=True, revision=revision)
+
+    if shuffle_seed is not None:
+        ds = (ds.shuffle(seed=shuffle_seed, buffer_size=shuffle_buffer) if streaming else
+              ds.shuffle(seed=shuffle_seed))
 
     if limit is not None:
         N = min(N, int(limit))
@@ -104,7 +115,7 @@ def pretokenize_tinygsm(
         p_ids_batch = tok(prompts, add_special_tokens=False).input_ids
         a_ids_batch = tok(answers, add_special_tokens=False).input_ids
 
-        for p_ids, a_ids in zip(tqdm(p_ids_batch, total=len(p_ids_batch), desc="Tokenizing TinyGSM (streaming)"), tqdm(a_ids_batch, total=len(a_ids_batch), desc="Tokenizing TinyGSM (streaming)")):
+        for p_ids, a_ids in zip(p_ids_batch, a_ids_batch):
             # Build raw ids
             raw_ids = p_ids + sep_ids + a_ids
             prompt_len_raw = len(p_ids) + sep_len  # boundary in raw_ids
@@ -148,6 +159,11 @@ def pretokenize_tinygsm(
         "labels_dtype": "uint32",
         "prompt_mask_packed": True,
         "prompt_mask_bitorder": "little",
+        "dataset_revision": revision,
+        "tokenizer_revision": tokenizer_revision,
+        "shuffle_seed": shuffle_seed,
+        "shuffle_buffer": shuffle_buffer if streaming and shuffle_seed is not None else None,
+        "selection": "buffer-shuffled stream prefix" if streaming and shuffle_seed is not None else "dataset prefix",
     }
     with open(meta_path, "w") as f:
         json.dump(meta, f, indent=2)
