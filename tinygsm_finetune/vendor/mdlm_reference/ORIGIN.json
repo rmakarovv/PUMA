@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/ZHZisZZ/dllm",
+  "commit": "ca176752fbceec49c6b4777a2c18ae88e4eb10ed",
+  "copied_files_sha256": {
+    "dllm/core/trainers/mdlm.py": "b33a3cd25f17e67e895b72e062d763dc43bac79a814bb82e13989b8da107d667",
+    "dllm/core/trainers/utils/__init__.py": "d605ee68a1badaa47296073f9f5d9bbc78b9030828382f23ea0894778808855a",
+    "dllm/core/trainers/utils/meters.py": "236e7618f5ec564b7a5267982ee80a0604f7c1883f3515fa04b8797ff5178159",
+    "dllm/core/trainers/utils/metrics.py": "ef1baba1fa609cdb71e75786858fb1e4b2aeb2face9b4d497d5ebe7a211e7388",
+    "dllm/core/schedulers/__init__.py": "65af9338ba2faa2a61a3289b5e8325736b3ebc7a7ebe8f3979ddc9f5a443ae4f",
+    "dllm/core/schedulers/alpha.py": "e7b7cb571b00b853adda89e3d4d5fc29c4083b28c07153f54c4512a02a959819",
+    "dllm/core/schedulers/kappa.py": "01bbb998d5f033eed9f3ffc723e78865c22167fef485249251998221b1436d5e",
+    "dllm/utils/configs.py": "7a583a39b3e5019f6161acde909dd7c6117039500390f0198756ef9cdd3b99f5",
+    "dllm/utils/utils.py": "35b4e0ada314b50fdaf256b0bf28dacde0f26e843428bd4b41d078053dcc4039",
+    "dllm/utils/data.py": "e8cf79cbbcf2e8de3e40e0aa61f3cefeaa80d64df1798e79d339a3e92ebfc333",
+    "dllm/utils/collators.py": "dba1c8799dd54202d1be4739850754d53f147f540eba5423a7f1b01c878cf99f",
+    "examples/a2d/mdlm/sft.py": "93f9ea20f7dbe98b665e304e5aa910c99bcb958c4256a3dbc0bc7c7634e1c61f",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "changes": "Copied files are byte-for-byte unchanged. Four minimal package initializers avoid importing unrelated models and lm-evaluation-harness. Local adaptations live in scripts/ outside this vendor tree."
+}

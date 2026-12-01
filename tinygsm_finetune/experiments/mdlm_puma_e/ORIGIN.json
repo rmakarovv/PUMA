@@ -1,0 +1,22 @@
+{
+  "puma_repository": "https://github.com/JaeyeonKim01/PUMA",
+  "local_repository_head": "0bbb8c41a6c4b9c0cfc2c17a1afa933b3effc8e1",
+  "source": "/home/roman.makarov/PUMA/progressive.py",
+  "source_is_locally_modified": true,
+  "copied_reference_sha256": "be40e8b370ccf5b949aeae86c534d5f19d7a1149f70979c58626468d407c081e",
+  "notes": [
+    "Unchanged snapshot of the existing audited PUMA stream: exact batch tails and immediate refill after full collapse.",
+    "Only confidence selection is used here; correctness is logged, not used for selection.",
+    "dLLM/HF training, optimizer, DDP, checkpoint and decoder adapters reused from existing two_gpu experiment.",
+    "2026-11-15: PhasedMasking gained optional mask_schedule (fixed states, degenerate intervals) and random_tie_break for condition E, ported from PUMA-runs/progressive.py. Both default to off; verify.py checks that the MDLM and PUMA paths reproduce the unextended reference exactly."
+  ],
+  "random_masking_reference": {
+    "source": "/home/roman.makarov/PUMA/train.py:mdm_loss",
+    "file_sha256": "3c7f8fdb26038cee5efb3d6e4a66a2c1ad2f6e1829da108f9be207f07385fb20",
+    "source_file_sha256": "db74a96014a24d3ef316cd1dd6c23a73ba669fcddd9b282cc8b0633488956715"
+  },
+  "extended_from": {
+    "path": "experiments/mdlm_puma_pair/progressive_reference.py",
+    "sha256": "865abdf2c5eeddf604e83a28e2a9abb833ae68c70fe4e2ca8fb37b5edee729e5"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "source": "/home/roman.makarov/PUMA/eval/gsm8k_eval.py",
+  "source_sha256": "ebeb6b8093f06e4a33a01e280b8cda9407e7ebec08c70c50ec1b11421756df5e",
+  "vendored_sha256": "679c6f2b060de733e67ade2d2e1692ae6f99fc4aeea0c826efcfbe0fbf0a87ec",
+  "note": "Function bodies copied verbatim; removed training/model imports. Same extraction and numeric tolerance as existing TinyGSM scorer."
+}

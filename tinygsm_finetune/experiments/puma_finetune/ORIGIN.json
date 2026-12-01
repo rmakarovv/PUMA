@@ -1,0 +1,12 @@
+{
+  "puma_repository": "https://github.com/JaeyeonKim01/PUMA",
+  "local_repository_head": "0bbb8c41a6c4b9c0cfc2c17a1afa933b3effc8e1",
+  "source": "/home/roman.makarov/PUMA/progressive.py",
+  "source_is_locally_modified": true,
+  "copied_reference_sha256": "865abdf2c5eeddf604e83a28e2a9abb833ae68c70fe4e2ca8fb37b5edee729e5",
+  "notes": [
+    "Unchanged snapshot of the existing audited PUMA stream: exact batch tails and immediate refill after full collapse.",
+    "Only confidence selection is used here; correctness is logged, not used for selection.",
+    "dLLM/HF training, optimizer, DDP, checkpoint and decoder adapters reused from existing two_gpu experiment."
+  ]
+}

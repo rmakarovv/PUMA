@@ -1,0 +1,12 @@
+# local environments, downloaded model and data, run outputs
+.venv/
+.train_venv/
+requirements-resolved.txt
+requirements-train-resolved.txt
+cache/
+models/
+data/
+runs/
+logs/
+transfer/
+vendor/dllm_upstream/

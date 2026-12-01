@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "slurm_job_id": "258969",
+  "benchmark_results": [
+    {
+      "algorithm": "mdlm",
+      "batch": 16,
+      "passed": true,
+      "suitable": true,
+      "seconds_per_update": 3.241096980497241,
+      "states_per_second": 78.98560318942543,
+      "headroom_gib_per_rank": [
+        13.649186134338379,
+        13.649186134338379
+      ],
+      "shared_gpu": false,
+      "telemetry_complete": true,
+      "peak_allocated_gib": 25.06400966644287,
+      "validation_check": {
+        "step": 8,
+        "split": "TinyGSM frozen holdout",
+        "examples": 16,
+        "mean_masked_nll": 0.29867076128721237,
+        "content_masked_nll": 1.5567524784295135,
+        "padding_masked_nll": 0.040952440388534586,
+        "elapsed_seconds": 0.061328100040555,
+        "corruption_seed": 2026,
+        "normalization": "mean per-sequence masked-token NLL",
+        "content_masked_tokens": 1032,
+        "padding_masked_tokens": 2198
+      }
+    },
+    {
+      "algorithm": "puma",
+      "batch": 16,
+      "passed": true,
+      "suitable": true,
+      "seconds_per_update": 3.2061038415879013,
+      "states_per_second": 79.84769447555065,
+      "headroom_gib_per_rank": [
+        13.649186134338379,
+        13.649186134338379
+      ],
+      "shared_gpu": false,
+      "telemetry_complete": true,
+      "peak_allocated_gib": 25.06400966644287,
+      "validation_check": {
+        "step": 8,
+        "split": "TinyGSM frozen holdout",
+        "examples": 16,
+        "mean_masked_nll": 0.3014437146484852,
+        "content_masked_nll": 1.5717911535455276,
+        "padding_masked_nll": 0.042571644060605214,
+        "elapsed_seconds": 0.051440613344311714,
+        "corruption_seed": 2026,
+        "normalization": "mean per-sequence masked-token NLL",
+        "content_masked_tokens": 1032,
+        "padding_masked_tokens": 2198
+      }
+    },
+    {
+      "algorithm": "mdlm",
+      "batch": 32,
+      "passed": false,
+      "reason": "CUDA OOM",
+      "errors": [
+        "OutOfMemoryError: CUDA out of memory. Tried to allocate 9.27 GiB. GPU 1 has a total capacity of 39.49 GiB of which 3.55 GiB is free. Including non-PyTorch memory, this process has 35.94 GiB memory in use. Of the allocated memory 26.76 GiB is allocated by PyTorch, and 8.41 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "OutOfMemoryError: CUDA out of memory. Tried to allocate 9.27 GiB. GPU 0 has a total capacity of 39.49 GiB of which 3.55 GiB is free. Including non-PyTorch memory, this process has 35.94 GiB memory in use. Of the allocated memory 26.76 GiB is allocated by PyTorch, and 8.41 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      ]
+    },
+    {
+      "algorithm": "puma",
+      "batch": 32,
+      "passed": false,
+      "reason": "CUDA OOM",
+      "errors": [
+        "OutOfMemoryError: CUDA out of memory. Tried to allocate 9.27 GiB. GPU 1 has a total capacity of 39.49 GiB of which 3.55 GiB is free. Including non-PyTorch memory, this process has 35.94 GiB memory in use. Of the allocated memory 26.76 GiB is allocated by PyTorch, and 8.41 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "OutOfMemoryError: CUDA out of memory. Tried to allocate 9.27 GiB. GPU 0 has a total capacity of 39.49 GiB of which 3.55 GiB is free. Including non-PyTorch memory, this process has 35.94 GiB memory in use. Of the allocated memory 26.76 GiB is allocated by PyTorch, and 8.41 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      ]
+    }
+  ],
+  "selected_microbatch": 16,
+  "effective_batch": 256,
+  "gradient_accumulation_steps": 8,
+  "max_steps": 18000,
+  "sequence_state_presentations": 4608000,
+  "train_examples": 800000,
+  "warmup_steps": 900,
+  "worst_measured_seconds_per_update": 3.241096980497241,
+  "projected_hours_with_margin": 23.152974304525802,
+  "full_gsm8k_passes": 10,
+  "full_gsm8k_budget_seconds": 1200,
+  "resource_budget": "two GPUs per job, 24h each",
+  "source_smoke": "258763"
+}
