@@ -1,0 +1,12 @@
+condition=F5 seed=2000 config=yaml_files/sudoku_F5_floor1.yaml
+slurm_job=449057 node=gpu-53 start=2026-12-02T09:01:38+04:00
+CUDA_VISIBLE_DEVICES=0,1
+0, GPU-596cd49b-c002-f227-9714-da46717c6e7e, NVIDIA A100-SXM4-40GB
+1, GPU-33ed5b61-71ed-330a-afb6-d2c7d6ab1f78, NVIDIA A100-SXM4-40GB
+2, GPU-41b053af-d9f1-eedc-57ea-a48822988e08, NVIDIA A100-SXM4-40GB
+3, GPU-8feaa481-7de3-621b-3038-881be196484e, NVIDIA A100-SXM4-40GB
+git_head=0bc2b97f6ece58e25a4e68537770297da25147da
+?? data/sudoku_new
+?? smoke.jsonl
+?? yaml_files/sudoku_F5_floor1.yaml
+end=2026-12-02T10:37:35+04:00 exit=0

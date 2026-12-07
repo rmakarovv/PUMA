@@ -1,0 +1,11 @@
+condition=A seed=3000 config=yaml_files/sudoku_A_random.yaml
+slurm_job=451332 node=gpu-07 start=2026-12-04T11:56:51+04:00
+CUDA_VISIBLE_DEVICES=0,2
+0, GPU-1773801f-1575-baee-71f0-d44139f1dac7, NVIDIA A100-SXM4-40GB
+1, GPU-f6c6280f-c71a-8780-9d13-650c1cabba12, NVIDIA A100-SXM4-40GB
+2, GPU-ec91f19a-633a-9228-2ab2-9ff7fab56047, NVIDIA A100-SXM4-40GB
+git_head=0bc2b97f6ece58e25a4e68537770297da25147da
+?? data/sudoku_new
+?? smoke.jsonl
+?? yaml_files/sudoku_F5_floor1.yaml
+end=2026-12-04T13:33:00+04:00 exit=0

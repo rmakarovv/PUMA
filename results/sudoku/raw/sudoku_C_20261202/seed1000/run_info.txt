@@ -1,0 +1,16 @@
+condition=C seed=1000 config=yaml_files/sudoku_C_reuse.yaml
+slurm_job=451333 node=gpu-53 start=2026-12-04T11:29:06+04:00
+CUDA_VISIBLE_DEVICES=0,1
+0, GPU-596cd49b-c002-f227-9714-da46717c6e7e, NVIDIA A100-SXM4-40GB
+1, GPU-33ed5b61-71ed-330a-afb6-d2c7d6ab1f78, NVIDIA A100-SXM4-40GB
+2, GPU-41b053af-d9f1-eedc-57ea-a48822988e08, NVIDIA A100-SXM4-40GB
+3, GPU-8feaa481-7de3-621b-3038-881be196484e, NVIDIA A100-SXM4-40GB
+git_head=fe967e2bbb613ed5a1aab903e7c5e111d159b0a6
+ M progressive.py
+ M sampling.py
+ M train.py
+?? data/sudoku_new
+?? scripts/run_sudoku_variant.sbatch
+?? scripts/run_sudoku_variant_debug.sbatch
+?? yaml_files/sudoku_C_reuse.yaml
+end=2026-12-04T13:05:06+04:00 exit=0
